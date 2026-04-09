@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "✅ Check Syntax Only",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-m",
+        "py_compile",
+        "src/dashboard.py"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Check Syntax + Start Dashboard",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "python -m py_compile 'src/dashboard.py'; if ($?) { Write-Host '✅ Syntax OK'; Start-Sleep -Seconds 1; streamlit run src/dashboard.py --server.port 8504 } else { Write-Host '❌ Syntax Error'; exit 1 }"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      },
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "🔄 Kill & Restart Dashboard",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Stop-Process -Name 'streamlit' -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; python -m py_compile 'src/dashboard.py'; if ($?) { Write-Host '✅ Syntax OK'; streamlit run src/dashboard.py --server.port 8504 } else { Write-Host '❌ Syntax Error'; exit 1 }"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      },
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Dashboard",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/run_dashboard.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
